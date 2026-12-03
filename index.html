@@ -98,6 +98,8 @@ section{margin-bottom:22px}
 .field label{font-size:12.5px;font-weight:600;color:var(--soft)}
 .field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--vio);outline-offset:1px;border-color:var(--vio)}
+.field input::placeholder,.field textarea::placeholder{color:var(--txt);opacity:.28;font-style:italic}
+.field input.need{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
 .pills{display:flex;flex-wrap:wrap;gap:7px}
 .pill{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--soft)}
 .pill[aria-pressed="true"]{background:var(--vio);border-color:var(--vio);color:#fff}
@@ -228,17 +230,17 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   <div class="sec-head"><h2>Your <em>commitment</em></h2><p class="hint">Copy the numbers from your Commitment Card. Everything below tracks you against them.</p></div>
   <div class="panel">
     <div class="fields">
-      <div class="field"><label for="c-first">First name</label><input id="c-first" data-c="first" type="text" placeholder="Luna"></div>
-      <div class="field"><label for="c-audit">Your audit is called</label><input id="c-audit" data-c="audit" type="text" placeholder="Clarity Audit"></div>
+      <div class="field"><label for="c-first">First name</label><input id="c-first" data-c="first" type="text" placeholder="e.g. Luna"></div>
+      <div class="field"><label for="c-audit">Your audit is called</label><input id="c-audit" data-c="audit" type="text" placeholder="e.g. Clarity Audit"></div>
       <div class="field"><label for="c-start">Start date</label><input id="c-start" data-c="start" type="date"></div>
-      <div class="field"><label for="c-mrr0">MRR when you started ($)</label><input id="c-mrr0" data-c="mrr0" type="number" inputmode="decimal" min="0" placeholder="0"></div>
-      <div class="field"><label for="c-mrrgoal">MRR goal on Dec 31 ($)</label><input id="c-mrrgoal" data-c="mrrgoal" type="number" inputmode="decimal" min="0" placeholder="3000"></div>
-      <div class="field"><label for="c-audits">Audits to book before Dec 31</label><input id="c-audits" data-c="audits" type="number" inputmode="numeric" min="0" placeholder="10"></div>
-      <div class="field"><label for="c-practice">Practice audits with my buddy</label><input id="c-practice" data-c="practice" type="number" inputmode="numeric" min="0" placeholder="2"></div>
-      <div class="field"><label for="c-stories">Stories a day</label><input id="c-stories" data-c="stories" type="number" inputmode="numeric" min="0" placeholder="3"></div>
-      <div class="field"><label for="c-posts">Posts a day</label><input id="c-posts" data-c="posts" type="number" inputmode="numeric" min="0" placeholder="1"></div>
-      <div class="field"><label for="c-minutes">Minutes on content a day</label><input id="c-minutes" data-c="minutes" type="number" inputmode="numeric" min="0" placeholder="45"></div>
-      <div class="field"><label for="c-dms">DM conversations a day</label><input id="c-dms" data-c="dms" type="number" inputmode="numeric" min="0" placeholder="5"></div>
+      <div class="field"><label for="c-mrr0">MRR when you started ($)</label><input id="c-mrr0" data-c="mrr0" type="number" inputmode="decimal" min="0" placeholder="e.g. 0"></div>
+      <div class="field"><label for="c-mrrgoal">MRR goal on Dec 31 ($)</label><input id="c-mrrgoal" data-c="mrrgoal" type="number" inputmode="decimal" min="0" placeholder="e.g. 3000"></div>
+      <div class="field"><label for="c-audits">Audits to book before Dec 31</label><input id="c-audits" data-c="audits" type="number" inputmode="numeric" min="0" placeholder="e.g. 10"></div>
+      <div class="field"><label for="c-practice">Practice audits with my buddy</label><input id="c-practice" data-c="practice" type="number" inputmode="numeric" min="0" placeholder="e.g. 2"></div>
+      <div class="field"><label for="c-stories">Stories a day</label><input id="c-stories" data-c="stories" type="number" inputmode="numeric" min="0" placeholder="e.g. 3"></div>
+      <div class="field"><label for="c-posts">Posts a day</label><input id="c-posts" data-c="posts" type="number" inputmode="numeric" min="0" placeholder="e.g. 1"></div>
+      <div class="field"><label for="c-minutes">Minutes on content a day</label><input id="c-minutes" data-c="minutes" type="number" inputmode="numeric" min="0" placeholder="e.g. 45"></div>
+      <div class="field"><label for="c-dms">DM conversations a day</label><input id="c-dms" data-c="dms" type="number" inputmode="numeric" min="0" placeholder="e.g. 5"></div>
     </div>
     <div class="btns"><button class="btn primary" id="saveCommit">Save commitment</button></div>
   </div>
@@ -382,7 +384,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   var S={commit:{},done:{},days:{},ideas:[]};
   try{var raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object')S=Object.assign(S,raw)}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},1800)}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},m.length>40?6000:1800)}
 
   /* tabs */
   document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('tab-track').hidden=b.dataset.t!=='track';$('tab-vault').hidden=b.dataset.t!=='vault';window.scrollTo({top:0,behavior:'smooth'})})});
@@ -407,7 +409,12 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     $('goals').innerHTML=items.map(function(i){var pct=i.g>0?Math.min(100,i.v/i.g*100):0;var hit=i.g>0&&i.v>=i.g;return '<div class="goal'+(hit?' hit':'')+'"><div class="k">'+i.k+'</div><div class="v">'+(i.money?money(i.v):i.v)+' <span>/ '+(i.g?(i.money?money(i.g):i.g):'set a goal')+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}).join('');
   }
   $('editCommit').addEventListener('click',function(){var c=$('commitCard');c.hidden=!c.hidden;if(!c.hidden){loadCommit();c.scrollIntoView({behavior:'smooth',block:'start'})}});
-  $('saveCommit').addEventListener('click',function(){cInputs.forEach(function(el){S.commit[el.dataset.c]=el.value});if(!S.commit.start)S.commit.start=today;save();$('commitCard').hidden=true;renderAll();loadDay();toast('Commitment saved')});
+  $('saveCommit').addEventListener('click',function(){cInputs.forEach(function(el){S.commit[el.dataset.c]=el.value});if(!S.commit.start)S.commit.start=today;save();renderAll();loadDay();
+    var goalKeys=['mrrgoal','audits','practice','stories','posts','minutes','dms'],empty=[];
+    cInputs.forEach(function(el){var g=goalKeys.indexOf(el.dataset.c)>-1&&String(el.value).trim()==='';el.classList.toggle('need',g);if(g)empty.push(el.previousElementSibling?el.previousElementSibling.textContent:el.dataset.c)});
+    if(empty.length){toast('Saved. Still empty (grey numbers are only examples): '+empty.join(', '));var f=document.querySelector('[data-c].need');if(f)f.focus()}
+    else{$('commitCard').hidden=true;toast('Commitment saved')}});
+  cInputs.forEach(function(el){el.addEventListener('input',function(){if(String(el.value).trim()!=='')el.classList.remove('need')})});
 
   /* checklists */
   function lines(list,el,pctEl,barEl){
